@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quiz Chương 1 — Khái quát về quan hệ lao động trong nền kinh tế thị trường — Nguyên lý quan hệ lao động</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", Roboto, Arial, sans-serif; background: #f2f5fa; color: #1c2733; min-height: 100vh; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 16px; }
+  header { text-align: center; padding: 22px 10px 8px; }
+  header h1 { font-size: 22px; color: #1f3b63; }
+  header p { color: #5a6b80; font-size: 14px; margin-top: 6px; }
+  .card { background: #fff; border-radius: 14px; box-shadow: 0 2px 10px rgba(31,59,99,.08); padding: 20px; margin-top: 14px; }
+  .btn { display: inline-block; border: none; cursor: pointer; background: #1f6fd6; color: #fff; font-size: 16px; font-weight: 600; padding: 12px 22px; border-radius: 10px; }
+  .btn:hover { background: #185cb4; }
+  .btn.ghost { background: #e8eef7; color: #1f3b63; }
+  .btn.ghost:hover { background: #d7e2f2; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .spread { justify-content: space-between; }
+  label.opt-mode { display: flex; gap: 8px; align-items: center; background: #f2f5fa; border: 2px solid #dbe4f0; border-radius: 10px; padding: 12px 14px; cursor: pointer; flex: 1; min-width: 200px; }
+  label.opt-mode input { accent-color: #1f6fd6; width: 18px; height: 18px; }
+  .chk { display: flex; gap: 8px; align-items: center; font-size: 15px; cursor: pointer; }
+  .chk input { accent-color: #1f6fd6; width: 18px; height: 18px; }
+  .progress { height: 10px; background: #e3eaf4; border-radius: 6px; overflow: hidden; margin: 10px 0 4px; }
+  .progress > div { height: 100%; background: #1f6fd6; width: 0%; transition: width .25s; }
+  .meta { font-size: 14px; color: #5a6b80; display: flex; justify-content: space-between; }
+  .qtext { font-size: 18px; font-weight: 700; line-height: 1.45; margin: 12px 0 16px; }
+  .answers { display: grid; gap: 10px; }
+  .ans { text-align: left; width: 100%; background: #f7f9fc; border: 2px solid #dbe4f0; border-radius: 10px; padding: 13px 15px; font-size: 16px; cursor: pointer; line-height: 1.4; color: #1c2733; -webkit-text-fill-color: #1c2733; opacity: 1; }
+  .ans:disabled { opacity: 1; color: #1c2733; -webkit-text-fill-color: #1c2733; }
+  .ans:hover { border-color: #1f6fd6; }
+  .ans.sel { border-color: #1f6fd6; background: #e8f1fd; }
+  .ans.right { border-color: #1d9d55; background: #e5f7ec; }
+  .ans.wrong { border-color: #d63b3b; background: #fdecec; }
+  .ans .tag { font-weight: 700; margin-right: 8px; color: #1f3b63; }
+  .feedback { margin-top: 14px; font-size: 15px; padding: 12px 14px; border-radius: 10px; display: none; }
+  .feedback.ok { display: block; background: #e5f7ec; color: #146c3c; }
+  .feedback.bad { display: block; background: #fdecec; color: #9c2222; }
+  .note { margin-top: 10px; font-size: 13.5px; color: #8a6d1a; background: #fff7dd; border-radius: 8px; padding: 10px 12px; display: none; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 6px; margin-top: 12px; }
+  .grid button { border: 1.5px solid #c9d6e8; background: #fff; border-radius: 8px; padding: 8px 0; font-size: 14px; cursor: pointer; }
+  .grid button.done { background: #1f6fd6; color: #fff; border-color: #1f6fd6; }
+  .grid button.cur { outline: 3px solid #f2b01e; }
+  .grid button.bad { background: #d63b3b; border-color: #d63b3b; color: #fff; }
+  .score { text-align: center; }
+  .score .big { font-size: 44px; font-weight: 800; color: #1f3b63; }
+  .review { margin-top: 14px; }
+  .review .item { border-top: 1px solid #e3eaf4; padding: 12px 0; }
+  .review .item b { color: #1f3b63; }
+  .yours { color: #d63b3b; } .correct { color: #1d9d55; font-weight: 600; }
+  .hidden { display: none !important; }
+  .center { text-align: center; }
+  .mt { margin-top: 16px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Quiz Chương 1 — Khái quát về quan hệ lao động trong nền kinh tế thị trường</h1>
+    <p>34 câu trắc nghiệm — làm trực tiếp trên trang này, chấm điểm ngay</p>
+  </header>
+
+  <!-- START -->
+  <div class="card" id="screen-start">
+    <h2 style="font-size:18px;margin-bottom:12px;">Chọn chế độ làm bài</h2>
+    <div class="row">
+      <label class="opt-mode"><input type="radio" name="mode" value="practice" checked>
+        <span><b>Luyện tập</b><br><small>Biết đúng/sai ngay sau mỗi câu</small></span></label>
+      <label class="opt-mode"><input type="radio" name="mode" value="exam">
+        <span><b>Thi thử</b><br><small>Làm hết 34 câu, nộp bài mới chấm (tối đa 34 phút)</small></span></label>
+    </div>
+    <div class="row mt">
+      <label class="chk"><input type="checkbox" id="shuffleQ"> Trộn thứ tự câu hỏi</label>
+      <label class="chk"><input type="checkbox" id="shuffleA"> Trộn thứ tự đáp án</label>
+    </div>
+    <div class="center mt">
+      <button class="btn" onclick="startQuiz()">Bắt đầu làm bài</button>
+    </div>
+  </div>
+
+  <!-- QUIZ -->
+  <div class="card hidden" id="screen-quiz">
+    <div class="meta"><span id="counter">Câu 1/34</span><span id="timer"></span><span id="scoreLive"></span></div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="qtext" id="qtext"></div>
+    <div class="answers" id="answers"></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="note" id="qnote"></div>
+    <div class="row spread mt">
+      <button class="btn ghost" id="btnPrev" onclick="go(-1)">← Câu trước</button>
+      <button class="btn ghost" id="btnGrid" onclick="toggleGrid()">Danh sách câu</button>
+      <button class="btn" id="btnNext" onclick="go(1)">Câu tiếp →</button>
+    </div>
+    <div class="grid hidden" id="grid"></div>
+    <div class="center mt">
+      <button class="btn hidden" id="btnSubmit" onclick="submitQuiz()">Nộp bài &amp; xem kết quả</button>
+    </div>
+  </div>
+
+  <!-- RESULT -->
+  <div class="card hidden" id="screen-result">
+    <div class="score">
+      <div class="big" id="finalScore">0/34</div>
+      <p id="finalMsg" style="margin-top:6px;color:#5a6b80;"></p>
+    </div>
+    <div class="row center mt" style="justify-content:center;">
+      <button class="btn" onclick="location.reload()">Làm lại từ đầu</button>
+      <button class="btn ghost hidden" id="btnRetryWrong" onclick="retryWrong()">Làm lại các câu sai</button>
+    </div>
+    <div class="review" id="review"></div>
+  </div>
+</div>
+
+<script>
+const DATA = [{"n": 1, "q": "Tôn trọng trong quan hệ lao động là :", "options": {"A": "Tôn trọng lợi ích kinh tế", "B": "Tôn trọng bản sắc văn hóa", "C": "Tôn trọng pháp luật và tôn trọng lẫn nhau", "D": "Tất cả các đáp án đều đúng"}, "answer": "C"}, {"n": 2, "q": "Quá trình hội nhập quốc tế có thể dẫn tới:", "options": {"A": "Người lao động mất việc làm", "B": "Hội nhập về tiêu chuẩn lao động", "C": "Người lao động bị thay thế", "D": "Tất cả đáp án đều đúng"}, "answer": "D"}, {"n": 3, "q": "Các nguyên tắc cơ bản khi vận hành quan hệ lao động là:", "options": {"A": "Tôn trọng, hợp tác tích cực, thương lượng, lắng nghe", "B": "Tôn trọng, hợp tác tích cực, thương lượng, tự định đoạt", "C": "Tôn trọng, cạnh tranh, thương lượng, lắng nghe", "D": "Tự định đoạt, cạnh tranh, thương lượng, lắng nghe"}, "answer": "B"}, {"n": 4, "q": ".......là nguyên tắc cho phép phát huy và hội tụ sức mạnh cá nhân vào thực hiện những nhiệm vụ chung:", "options": {"A": "Thấu cảm", "B": "Tập thể", "C": "Hợp tác", "D": "Tự định đoạt"}, "answer": "C"}, {"n": 5, "q": "Nguyên tắc duy trì quan hệ lao động KHÔNG bao gồm:", "options": {"A": "Tôn trọng", "B": "Hợp tác tích cực", "C": "Thương lượng", "D": "Tự định đoạt"}, "answer": "D"}, {"n": 6, "q": "Quan hệ lao động mang tính tập thể khi:", "options": {"A": "Có nhiều đối tác cùng tham gia", "B": "Có nhiều vấn đề cùng xuất hiện", "C": "Có sự liên kết của nhiều người lao động", "D": "Có sự hợp tác của nhiều đối tác"}, "answer": "C"}, {"n": 7, "q": "Để đạt được mục tiêu đề ra, doanh nghiệp cần xây dựng và lựa chọn cho mình mô hình phù hợp trong quan hệ lao động là nội dung của:", "options": {"A": "Mô hình cổ điển của John Dunlop", "B": "Mô hình lựa chọn chiến lược của Kochan", "C": "Mô hình tác động tương hỗ của Andre Petit", "D": "Mô hình khối xã hội chủ nghĩa cũ"}, "answer": "B"}, {"n": 8, "q": "Theo Jonh Dunlop, để duy trì quan hệ lao động hài hòa các bên cần có:", "options": {"A": "Một hệ tư tưởng chung", "B": "Một nguyện vọng chung", "C": "Một mục tiêu chung", "D": "Một lợi ích chung"}, "answer": "A"}, {"n": 9, "q": "Người sử dụng lao động muốn hay không cũng phải thỏa mãn nhu cầu tinh thần của người lao động là thể hiện bản chất:", "options": {"A": "Kinh tế", "B": "Xã hội", "C": "Mâu thuẫn", "D": "Thống nhất"}, "answer": "B"}, {"n": 10, "q": "Quan hệ lao động là mối quan hệ giữa người với người trong quá trình sản xuất là đặc trưng của mô hình QHLÐ:", "options": {"A": "Làm chủ tập thể?", "B": "Mang tính cá nhân", "C": "Ngành", "D": "Điều phối tổng thể ?"}, "answer": "A"}, {"n": 11, "q": "Khi giải quyết vấn đề chung dựa trên nguyên tắc thương lượng, lợi ích đạt được là:", "options": {"A": "Phòng ngừa xung đột", "B": "Người lao động dẫn dắt xung đột", "C": "Người sử dụng lao đông dẫn dắt xung đột", "D": "Chính phủ giúp giải quyết xung đột"}, "answer": "A"}, {"n": 12, "q": "Khi xem xét quan hệ lao động theo quá trình là phải xem xét những mối quan hệ lao động ở thời điểm :", "options": {"A": "Trong quá trình sử dụng và đào tạo lao động", "B": "Trong và sau quá trình mua bán sức lao động", "C": "Trước và trong quá trình mua bán, sử dụng sức lao động", "D": "Trong quá trình mua bán và sử dụng sức lao động"}, "answer": "C"}, {"n": 13, "q": "Biểu hiện của nguyên tắc tôn trọng :", "options": {"A": "Các bên lắng nghe ý kiến", "B": "Các bên tham vấn ý kiến", "C": "Các bên chia sẻ thông tin", "D": "Tất cả đáp án đều đúng"}, "answer": "D"}, {"n": 14, "q": "Khi chia quan hệ lao động theo tiền lương, khen thưởng và kỷ luật, đào tạo và phát triển là tiếp cận theo", "options": {"A": "Quá trình", "B": "Cấp quan hệ", "C": "Tính chất tương tác", "D": "Lĩnh vực"}, "answer": "D"}, {"n": 15, "q": "Một trong những biểu hiện của nguyên tắc tôn trọng là :", "options": {"A": "Phản biện tất cả", "B": "Tranh luận tới cùng", "C": "Lắng nghe tích cực", "D": "Nói nhiều hơn đối tác"}, "answer": "C"}, {"n": 16, "q": "Trong quan hệ lao động, .... là phải đảm bảo cho mỗi bên đều có thể đưa ra quyết định hay sự lựa chọn hoàn toàn tự nguyện dựa trên lợi ích.", "options": {"A": "Tự định đoạt", "B": "Ra quyết định", "C": "Cạnh tranh", "D": "Giải quyết xung đột"}, "answer": "A"}, {"n": 17, "q": "Một trong những bản chất của quan hệ lao động là vừa bình đẳng, vừa...", "options": {"A": "Không bình đẳng", "B": "Hợp tác", "C": "Cạnh tranh", "D": "Tôn trọng"}, "answer": "A"}, {"n": 18, "q": "Một trong những bản chất của quan hệ lao động là vừa mang tính chất cá nhân, vừa mang tính...:", "options": {"A": "Cá thể", "B": "Tập thể", "C": "Xã hội", "D": "Cộng đồng"}, "answer": "B"}, {"n": 19, "q": "Trong quan hệ lao động, sự hợp tác được hiểu là việc tạo ra ... để hoạt động của người lao động được tiến hành thuận lợi :", "options": {"A": "Phương tiện", "B": "Môi trường", "C": "Địa chỉ", "D": "Công cụ"}, "answer": "B"}, {"n": 20, "q": "Cách phân loại quan hệ lao động, KHÔNG bao gồm :", "options": {"A": "Theo số lượng thành viên", "B": "Theo quá trình", "C": "Theo pháp lý", "D": "Theo lĩnh vực"}, "answer": "A"}, {"n": 21, "q": "Tôn trọng trong quan hệ lao động là :", "options": {"A": "Tôn trọng lợi ích kinh tế", "B": "Tôn trọng bản sắc văn hóa", "C": "Tôn trọng pháp luật và tôn trọng lẫn nhau", "D": "Tất cả các đáp án đều đúng"}, "answer": "C"}, {"n": 22, "q": "Nguyên nhân mâu thuẫn trong quan hệ lao động là:", "options": {"A": "Lợi ích kinh tế đối lập nhau", "B": "Hoạt động kinh tế đối lập nhau", "C": "Đối tác kinh tế đối lập nhau", "D": "Nhân sự đối lập nhau"}, "answer": "A"}, {"n": 23, "q": "Cơ sở để đưa ra quyết định hay sự lựa chọn hoàn toàn tự nguyện dựa trên:", "options": {"A": "Hiểu biết về lợi ích trước mắt và lợi ích lâu dài", "B": "Hiểu biết về điểm mạnh, điểm yếu của đối tác", "C": "Hiểu biết về luật pháp quốc gia, quốc tế", "D": "Tất cả đáp án đều đúng"}, "answer": "D"}, {"n": 24, "q": "Khi cung lao động khan hiếm, quan hệ lao động thường có xu hướng:", "options": {"A": "Có lợi cho người lao động", "B": "Có lợi cho người sử dụng lao động", "C": "Mức lương giảm xuống", "D": "Định mức lao động tăng lên"}, "answer": "A"}, {"n": 25, "q": "Bản chất của quan hệ lao động trong nền kinh tế thị trường là gì?", "options": {"A": "Quan hệ trao đổi sức lao động và tiền công", "B": "Quan hệ mua bán hàng hóa thông thường", "C": "Quan hệ xã hội mang tính pháp lý thuần túy", "D": "Quan hệ giữa nhà nước và công dân"}, "answer": "A"}, {"n": 26, "q": "Hàng hóa đặc biệt trong quan hệ lao động là:", "options": {"A": "Máy móc thiết bị", "B": "Tư liệu sản xuất", "C": "Sức lao động", "D": "Tiền tệ"}, "answer": "C"}, {"n": 27, "q": "Nguyên tắc tôn trọng lẫn nhau trong quan hệ lao động yêu cầu gì?", "options": {"A": "Người lao động luôn nhường nhịn người sử dụng lao động", "B": "Người sử dụng lao động coi người lao động là yếu tố sản xuất", "C": "Các bên coi nhau như đối tác và cộng sự", "D": "Các bên tránh hợp tác để không phát sinh xung đột"}, "answer": "C"}, {"n": 28, "q": "Nội dung quan hệ lao động theo lĩnh vực KHÔNG bao gồm:", "options": {"A": "Việc làm và tuyển dụng", "B": "Tiền lương và phúc lợi", "C": "Tín dụng và ngân hàng", "D": "An toàn vệ sinh lao động"}, "answer": "C"}, {"n": 29, "q": "Tiêu chuẩn lao động quốc tế được ban hành bởi tổ chức nào?", "options": {"A": "WTO", "B": "ILO", "C": "IMF", "D": "WB"}, "answer": "B"}, {"n": 30, "q": "Một trong những nguyên tắc giải quyết xung đột trong quan hệ lao động là:", "options": {"A": "Tranh chấp bằng tòa án ngay lập tức", "B": "Thương lượng và đối thoại", "C": "Phân định lợi ích tuyệt đối", "D": "Áp đặt từ phía Nhà nước"}, "answer": "B"}, {"n": 31, "q": "Quan hệ lao động có đặc điểm vừa mang tính:", "options": {"A": "Kinh tế và xã hội", "B": "Chính trị và quân sự", "C": "Văn hóa và nghệ thuật", "D": "Cá nhân và tôn giáo"}, "answer": "A"}, {"n": 32, "q": "Hình thức biểu hiện của quan hệ lao động tập thể là:", "options": {"A": "Ký hợp đồng lao động cá nhân", "B": "Thỏa ước lao động tập thể", "C": "Thỏa thuận dân sự", "D": "Quyết định hành chính"}, "answer": "B"}, {"n": 33, "q": "Mục tiêu của tiêu chuẩn lao động là:", "options": {"A": "Đảm bảo năng suất lao động tối đa", "B": "Đảm bảo quyền và lợi ích tối thiểu của người lao động", "C": "Bảo vệ quyền lợi của doanh nghiệp", "D": "Tăng lợi nhuận của người sử dụng lao động"}, "answer": "B"}, {"n": 34, "q": "Quan hệ lao động phản ánh sự phụ thuộc lẫn nhau giữa:", "options": {"A": "Người lao động và nhà nước", "B": "Người sử dụng lao động và khách hàng", "C": "Người lao động và người sử dụng lao động", "D": "Nhà nước và thị trường"}, "answer": "C"}];
+let mode = "practice", order = [], idx = 0, picked = {}, checkedPractice = {}, startAt = null, timerInt = null, finished = false;
+const EXAM_SECONDS = 34 * 60;
+const LETTERS = ["A","B","C","D"];
+
+function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]]; } return arr; }
+
+function startQuiz(subset){
+  mode = document.querySelector('input[name="mode"]:checked') ? document.querySelector('input[name="mode"]:checked').value : mode;
+  let qs = subset ? subset.slice() : DATA.slice();
+  if(!subset && document.getElementById('shuffleQ').checked) shuffle(qs);
+  order = qs.map(q => {
+    let opts = LETTERS.map(L => ({letter: L, text: q.options[L]}));
+    if(!subset && document.getElementById('shuffleA').checked) shuffle(opts);
+    return { n: q.n, q: q.q, note: q.note || "", options: opts, answerText: q.options[q.answer] };
+  });
+  idx = 0; picked = {}; checkedPractice = {}; finished = false;
+  document.getElementById('screen-start').classList.add('hidden');
+  document.getElementById('screen-result').classList.add('hidden');
+  document.getElementById('screen-quiz').classList.remove('hidden');
+  document.getElementById('btnSubmit').classList.toggle('hidden', mode !== 'exam');
+  startAt = Date.now();
+  clearInterval(timerInt); timerInt = setInterval(tick, 1000); tick();
+  render();
+}
+function tick(){
+  if(finished) return;
+  const el = Math.floor((Date.now()-startAt)/1000);
+  const t = document.getElementById('timer');
+  if(mode === 'exam'){
+    const left = Math.max(0, EXAM_SECONDS - el);
+    t.textContent = "⏱ Còn " + String(Math.floor(left/60)).padStart(2,'0') + ":" + String(left%60).padStart(2,'0');
+    if(left <= 0) submitQuiz();
+  } else {
+    t.textContent = "⏱ " + String(Math.floor(el/60)).padStart(2,'0') + ":" + String(el%60).padStart(2,'0');
+  }
+}
+function render(){
+  const item = order[idx];
+  document.getElementById('counter').textContent = "Câu " + (idx+1) + "/" + order.length + " (câu " + item.n + ")";
+  document.getElementById('bar').style.width = ((idx+1)/order.length*100) + "%";
+  document.getElementById('qtext').textContent = item.q;
+  const box = document.getElementById('answers'); box.innerHTML = "";
+  item.options.forEach((o, i) => {
+    const b = document.createElement('button');
+    b.className = "ans";
+    b.innerHTML = '<span class="tag">' + LETTERS[i] + '.</span>' ;
+    b.appendChild(document.createTextNode(o.text));
+    if(picked[idx] === i) b.classList.add('sel');
+    if(mode === 'practice' && checkedPractice[idx]){
+      if(o.text === item.answerText) b.classList.add('right');
+      else if(picked[idx] === i) b.classList.add('wrong');
+    }
+    b.onclick = () => choose(i);
+    box.appendChild(b);
+  });
+  const fb = document.getElementById('feedback');
+  if(mode === 'practice' && checkedPractice[idx]){
+    const ok = picked[idx] !== undefined && item.options[picked[idx]].text === item.answerText;
+    fb.className = "feedback " + (ok ? "ok" : "bad");
+    fb.textContent = ok ? "Đúng rồi!" : "Chưa đúng. Đáp án đúng: " + item.answerText;
+  } else { fb.className = "feedback"; fb.textContent = ""; }
+  const nt = document.getElementById('qnote');
+  if(item.note && (mode === 'exam' || checkedPractice[idx])) { nt.style.display = "block"; nt.textContent = item.note; }
+  else if(item.note && mode === 'practice' && checkedPractice[idx]) { nt.style.display = "block"; nt.textContent = item.note; }
+  else { nt.style.display = "none"; }
+  document.getElementById('btnPrev').disabled = idx === 0;
+  document.getElementById('btnNext').disabled = idx === order.length - 1;
+  updateLive(); renderGrid();
+}
+function choose(i){
+  if(finished) return;
+  if(mode === 'practice' && checkedPractice[idx]) return;
+  picked[idx] = i;
+  if(mode === 'practice') checkedPractice[idx] = true;
+  render();
+}
+function updateLive(){
+  if(mode !== 'practice'){ document.getElementById('scoreLive').textContent = ""; return; }
+  let done = 0, right = 0;
+  order.forEach((it, i) => { if(checkedPractice[i]){ done++; if(picked[i] !== undefined && it.options[picked[i]].text === it.answerText) right++; } });
+  document.getElementById('scoreLive').textContent = done ? ("Đúng " + right + "/" + done) : "";
+}
+function go(d){ idx = Math.min(order.length-1, Math.max(0, idx + d)); render(); window.scrollTo({top:0, behavior:'smooth'}); }
+function toggleGrid(){ document.getElementById('grid').classList.toggle('hidden'); }
+function renderGrid(){
+  const g = document.getElementById('grid'); g.innerHTML = "";
+  order.forEach((it, i) => {
+    const b = document.createElement('button');
+    b.textContent = i + 1;
+    if(picked[i] !== undefined) b.classList.add('done');
+    if(i === idx) b.classList.add('cur');
+    b.onclick = () => { idx = i; render(); };
+    g.appendChild(b);
+  });
+}
+function submitQuiz(){
+  if(finished) return;
+  if(mode === 'practice'){ finish(); return; }
+  const un = order.length - Object.keys(picked).length;
+  if(un > 0 && !confirm("Bạn còn " + un + " câu chưa chọn đáp án. Nộp bài luôn nhé?")) return;
+  finish();
+}
+function finish(){
+  finished = true; clearInterval(timerInt);
+  let right = 0; const wrongIdx = [];
+  order.forEach((it, i) => {
+    const ok = picked[i] !== undefined && it.options[picked[i]].text === it.answerText;
+    if(ok) right++; else wrongIdx.push(i);
+  });
+  document.getElementById('screen-quiz').classList.add('hidden');
+  document.getElementById('screen-result').classList.remove('hidden');
+  document.getElementById('finalScore').textContent = right + "/" + order.length;
+  const pct = Math.round(right / order.length * 100);
+  document.getElementById('finalMsg').textContent = "Đúng " + pct + "%" + (wrongIdx.length ? " — xem lại " + wrongIdx.length + " câu sai ở dưới nhé." : " — xuất sắc, đúng hết!");
+  const btn = document.getElementById('btnRetryWrong');
+  btn.classList.toggle('hidden', wrongIdx.length === 0);
+  const rv = document.getElementById('review'); rv.innerHTML = wrongIdx.length ? "<h3 style='margin-bottom:6px;'>Các câu làm sai / chưa làm:</h3>" : "";
+  wrongIdx.forEach(i => {
+    const it = order[i];
+    const div = document.createElement('div'); div.className = "item";
+    const your = picked[i] === undefined ? "(chưa chọn)" : it.options[picked[i]].text;
+    div.innerHTML = "<b>Câu " + it.n + ":</b> " + it.q + "<br><span class='yours'>Bạn chọn: " + your + "</span><br><span class='correct'>Đáp án đúng: " + it.answerText + "</span>" + (it.note ? "<br><small style='color:#8a6d1a'>" + it.note + "</small>" : "");
+    rv.appendChild(div);
+  });
+  window.scrollTo({top:0});
+}
+function retryWrong(){
+  const wrongKeys = order.filter((it, i) => !(picked[i] !== undefined && it.options[picked[i]].text === it.answerText)).map(it => it.n + "|" + it.q);
+  const subset = DATA.filter(q => wrongKeys.includes(q.n + "|" + q.q));
+  mode = 'practice';
+  startQuiz(subset);
+}
+</script>
+</body>
+</html>
